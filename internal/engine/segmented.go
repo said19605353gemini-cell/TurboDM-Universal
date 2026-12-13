@@ -596,7 +596,7 @@ func DownloadSegmented(
 
 			attempt++
 			itemMu.Lock()
-			seg := &item.Segments[segIdx]
+			seg = &item.Segments[segIdx]
 			seg.LastError = errMsg
 			seg.SpeedBps = 0
 			if !item.IsResumable && seg.DownloadedBytes > 0 {
