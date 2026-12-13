@@ -1,0 +1,37 @@
+# Maintainer: said19605353gemini-cell <said.1960.53.53.gemini@gmail.com>
+pkgname=turbodm
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="Fast multi-segment, HLS & video download manager with modern Web UI"
+arch=('x86_64' 'aarch64')
+url="https://github.com/said19605353gemini-cell/TurboDM-Universal"
+license=('MIT')
+depends=('glibc')
+makedepends=('go')
+options=('!debug' '!strip')
+optdepends=(
+  'yt-dlp: Download videos from 1000+ streaming sites'
+  'ffmpeg: Merge adaptive video and audio streams'
+)
+source=("${pkgname}-${pkgver}.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+  cd "${srcdir}/${pkgname}-${pkgver}"
+  export CGO_ENABLED=0
+  export GOFLAGS="-trimpath -mod=readonly"
+  go build -ldflags="-s -w -X main.Version=${pkgver}" -o turbodm ./cmd/turbodm
+}
+
+check() {
+  cd "${srcdir}/${pkgname}-${pkgver}"
+  go test ./...
+}
+
+package() {
+  cd "${srcdir}/${pkgname}-${pkgver}"
+  install -Dm755 turbodm "${pkgdir}/usr/bin/turbodm"
+  install -Dm644 packaging/linux/turbodm.desktop "${pkgdir}/usr/share/applications/turbodm.desktop"
+  install -Dm644 packaging/assets/turbodm.svg "${pkgdir}/usr/share/icons/hicolor/scalable/apps/turbodm.svg"
+  install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}

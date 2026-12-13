@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>TurboDM</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="header">
+    <div>
+      <div class="brand">TurboDM</div>
+      <div id="status-line" class="status-off">Bağlantı kontrol ediliyor...</div>
+    </div>
+    <button id="grab-btn" class="btn-secondary" title="Sayfadaki tüm linkleri TurboDM Site Yakalayıcıya gönder">Linkleri Yakala</button>
+  </div>
+
+  <div id="video-page-card" class="card card-accent" style="display:none;">
+    <div class="card-accent-title">Video Sayfası Algılandı</div>
+    <div class="quality-grid">
+      <button class="btn-primary quick-q-btn" data-q="1080">1080p</button>
+      <button class="btn-primary quick-q-btn" data-q="720">720p</button>
+      <button class="btn-primary quick-q-btn" data-q="480">480p</button>
+      <button class="btn-primary quick-q-btn" data-q="360">360p</button>
+      <button class="btn-secondary quick-q-btn" data-q="mp3" data-audio="1">🎵 MP3</button>
+      <button class="btn-secondary quick-q-btn" data-q="best">Tümü...</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <label class="toggle-row">
+      <span>Tarayıcı indirmelerini otomatik yakala</span>
+      <span class="switch">
+        <input type="checkbox" id="chk-intercept" />
+        <span class="slider"></span>
+      </span>
+    </label>
+    <label class="toggle-row">
+      <span>Videonun sağ üstünde indirme butonu göster</span>
+      <span class="switch">
+        <input type="checkbox" id="chk-videobar" />
+        <span class="slider"></span>
+      </span>
+    </label>
+  </div>
+
+  <div class="section-title">Bu Sekmede Tespit Edilen Medya</div>
+  <div id="media-list" class="list-box">
+    <div class="empty">Henüz doğrudan medya akışı yakalanmadı.</div>
+  </div>
+
+  <div class="section-title">Son TurboDM İndirmeleri</div>
+  <div id="dl-list" class="list-box">
+    <div class="empty">TurboDM masaüstü uygulamasına bağlanılamadı.</div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=TurboDM
+GenericName=Download Manager
+Comment=Fast multi-segment, HLS & video download manager
+Exec=turbodm
+Icon=turbodm
+Terminal=false
+Type=Application
+Categories=Network;FileTransfer;Utility;
+StartupNotify=true
+Keywords=download;manager;hls;video;

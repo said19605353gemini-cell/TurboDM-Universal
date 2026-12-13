@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TurboDM Universal</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body class="theme-dark">
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-wrap">
+        <div class="logo-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v13M7 11l5 5 5-5M4 20h16"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">TurboDM</div>
+          <div class="brand-sub" id="platform-badge">Universal</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button class="tb-btn tb-accent" id="btn-add" title="Ctrl+N">
+          <span class="tb-ico ico-sky">+</span>
+          <span data-i18n="tb_new">Yeni</span>
+        </button>
+        <button class="tb-btn" id="btn-batch">
+          <span class="tb-ico ico-indigo">☰</span>
+          <span data-i18n="tb_batch">Toplu</span>
+        </button>
+        <button class="tb-btn" id="btn-grabber">
+          <span class="tb-ico ico-teal">🌐</span>
+          <span data-i18n="tb_grab">Yakala</span>
+        </button>
+        <button class="tb-btn" id="btn-pause-all">
+          <span class="tb-ico ico-amber">❚❚</span>
+          <span data-i18n="tb_pause_all">Durdur</span>
+        </button>
+        <button class="tb-btn" id="btn-clear-done">
+          <span class="tb-ico ico-pink">✓</span>
+          <span data-i18n="tb_clear">Temizle</span>
+        </button>
+        <button class="tb-btn" id="btn-queues">
+          <span class="tb-ico ico-violet">⏱</span>
+          <span data-i18n="tb_queues">Kuyruklar</span>
+        </button>
+        <button class="tb-btn" id="btn-settings">
+          <span class="tb-ico ico-slate">⚙</span>
+          <span data-i18n="tb_settings">Ayarlar</span>
+        </button>
+      </div>
+
+      <div class="topbar-right">
+        <div class="search-pill">
+          <span class="search-ico">🔍</span>
+          <input type="text" id="search-input" placeholder="Ara (dosya / URL)..." />
+        </div>
+        <button class="pill-btn" id="btn-lang">TR / EN</button>
+        <button class="pill-btn" id="btn-theme">🌙 Koyu</button>
+      </div>
+    </header>
+
+    <div class="main-body">
+      <aside class="sidebar">
+        <div class="nav-group">
+          <button class="nav-item active" data-filter="ALL">
+            <span data-i18n="nav_all">Tüm İndirmeler</span>
+            <span class="nav-count" id="cnt-all">0</span>
+          </button>
+          <button class="nav-item" data-filter="UNFINISHED">
+            <span data-i18n="nav_unfin">Tamamlanmayanlar</span>
+            <span class="nav-count" id="cnt-unfin">0</span>
+          </button>
+          <button class="nav-item" data-filter="FINISHED">
+            <span data-i18n="nav_fin">Tamamlananlar</span>
+            <span class="nav-count" id="cnt-fin">0</span>
+          </button>
+        </div>
+
+        <div class="nav-title" data-i18n="nav_cats">KATEGORİLER</div>
+        <div class="nav-group">
+          <button class="nav-item" data-filter="CAT_5"><span class="cat-dot cat-5"></span><span data-i18n="cat_video">Video</span></button>
+          <button class="nav-item" data-filter="CAT_3"><span class="cat-dot cat-3"></span><span data-i18n="cat_music">Müzik</span></button>
+          <button class="nav-item" data-filter="CAT_1"><span class="cat-dot cat-1"></span><span data-i18n="cat_comp">Sıkıştırılmış</span></button>
+          <button class="nav-item" data-filter="CAT_2"><span class="cat-dot cat-2"></span><span data-i18n="cat_docs">Belgeler</span></button>
+          <button class="nav-item" data-filter="CAT_4"><span class="cat-dot cat-4"></span><span data-i18n="cat_prog">Programlar</span></button>
+          <button class="nav-item" data-filter="CAT_6"><span class="cat-dot cat-6"></span><span data-i18n="cat_other">Diğerleri</span></button>
+        </div>
+
+        <div class="nav-title" data-i18n="nav_queues">KUYRUKLAR</div>
+        <div class="nav-group" id="sidebar-queues"></div>
+
+        <div class="spark-card">
+          <div class="spark-head">
+            <span data-i18n="live_speed">Anlık Hız</span>
+            <strong id="sidebar-speed">0 B/s</strong>
+          </div>
+          <svg id="sparkline" viewBox="0 0 200 56" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="sparkGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35" />
+                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.02" />
+              </linearGradient>
+            </defs>
+            <path id="spark-area" d="" fill="url(#sparkGrad)"></path>
+            <path id="spark-line" d="" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round"></path>
+            <circle id="spark-dot" cx="-10" cy="-10" r="3" fill="#38bdf8"></circle>
+          </svg>
+          <div class="spark-foot" id="sidebar-limit">Sınır: Sınırsız</div>
+        </div>
+      </aside>
+
+      <main class="content-area">
+        <div class="mobile-filters">
+          <button class="chip active" data-filter="ALL" data-i18n="nav_all">Tümü</button>
+          <button class="chip" data-filter="UNFINISHED" data-i18n="nav_unfin">Aktif</button>
+          <button class="chip" data-filter="FINISHED" data-i18n="nav_fin">Biten</button>
+        </div>
+
+        <div id="download-list" class="download-list"></div>
+      </main>
+    </div>
+
+    <footer class="statusbar">
+      <span class="status-dot online"></span>
+      <span id="status-text">Hazır</span>
+    </footer>
+  </div>
+
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal-card" id="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-title">TurboDM</h3>
+        <button class="icon-close" id="modal-close">×</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

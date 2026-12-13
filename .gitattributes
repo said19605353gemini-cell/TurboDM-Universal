@@ -1,0 +1,9 @@
+* text=auto
+*.sh text eol=lf
+*.rc text eol=lf
+Makefile text eol=lf
+PKGBUILD text eol=lf
+*.go text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.kts text eol=lf

@@ -1,0 +1,32 @@
+#!/bin/sh
+# PROVIDE: turbodm
+# REQUIRE: NETWORKING
+# KEYWORD: shutdown
+
+. /etc/rc.subr
+
+name="turbodm"
+rcvar="turbodm_enable"
+
+load_rc_config $name
+
+: ${turbodm_enable:="NO"}
+: ${turbodm_user:="root"}
+: ${turbodm_host:="127.0.0.1"}
+: ${turbodm_port:="19283"}
+: ${turbodm_datadir:="/var/db/turbodm"}
+: ${turbodm_downloaddir:="/var/db/turbodm/downloads"}
+
+pidfile="/var/run/${name}.pid"
+command="/usr/sbin/daemon"
+procname="/usr/local/bin/turbodm"
+command_args="-P ${pidfile} -r -f -u ${turbodm_user} ${procname} --headless --host ${turbodm_host} --port ${turbodm_port} --data-dir ${turbodm_datadir} --download-dir ${turbodm_downloaddir}"
+
+start_precmd="turbodm_prestart"
+
+turbodm_prestart() {
+    mkdir -p "${turbodm_datadir}" "${turbodm_downloaddir}"
+    chown "${turbodm_user}" "${turbodm_datadir}" "${turbodm_downloaddir}"
+}
+
+run_rc_command "$1"

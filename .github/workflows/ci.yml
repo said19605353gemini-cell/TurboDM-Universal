@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  go-test-and-cross-compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+
+      - name: Go vet and unit tests
+        run: |
+          go vet ./...
+          go test -race -v ./...
+
+      - name: Verify cross-compilation for Linux, BSD and Unix targets
+        run: |
+          for target in \
+            "linux/amd64" "linux/arm64" \
+            "freebsd/amd64" "freebsd/arm64" \
+            "openbsd/amd64" "netbsd/amd64" "dragonfly/amd64" \
+            "illumos/amd64" "solaris/amd64" \
+            "darwin/amd64" "darwin/arm64"; do
+            GOOS="${target%/*}"
+            GOARCH="${target#*/}"
+            echo "Building $GOOS/$GOARCH..."
+            CGO_ENABLED=0 GOOS="$GOOS" GOARCH="$GOARCH" go build -o /tmp/turbodm-check ./cmd/turbodm
+            rm -f /tmp/turbodm-check
+          done
