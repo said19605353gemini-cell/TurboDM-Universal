@@ -21,7 +21,7 @@ var (
 )
 
 //export Java_com_turbodm_app_TurboCore_nativeStart
-func Java_com_turbodm_app_TurboCore_nativeStart(env *C.JNIEnv, _ C.jclass, jDataDir C.jstring, jDlDir C.jstring, jPort C.jint) C.jint {
+func Java_com_turbodm_app_TurboCore_nativeStart(env *C.JNIEnv, clazz C.jclass, jDataDir C.jstring, jDlDir C.jstring, jPort C.jint) C.jint {
 	cData := C.jni_get_utf_chars(env, jDataDir)
 	cDl := C.jni_get_utf_chars(env, jDlDir)
 	var dataDir, dlDir string
@@ -56,7 +56,7 @@ func Java_com_turbodm_app_TurboCore_nativeStart(env *C.JNIEnv, _ C.jclass, jData
 }
 
 //export Java_com_turbodm_app_TurboCore_nativeStop
-func Java_com_turbodm_app_TurboCore_nativeStop(_ *C.JNIEnv, _ C.jclass) {
+func Java_com_turbodm_app_TurboCore_nativeStop(env *C.JNIEnv, clazz C.jclass) {
 	mu.Lock()
 	defer mu.Unlock()
 	if srv != nil {
