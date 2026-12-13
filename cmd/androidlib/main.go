@@ -1,3 +1,5 @@
+//go:build android
+
 package main
 
 /*
@@ -22,8 +24,13 @@ var (
 func Java_com_turbodm_app_TurboCore_nativeStart(env *C.JNIEnv, _ C.jclass, jDataDir C.jstring, jDlDir C.jstring, jPort C.jint) C.jint {
 	cData := C.jni_get_utf_chars(env, jDataDir)
 	cDl := C.jni_get_utf_chars(env, jDlDir)
-	dataDir := C.GoString(cData)
-	dlDir := C.GoString(cDl)
+	var dataDir, dlDir string
+	if cData != nil {
+		dataDir = C.GoString(cData)
+	}
+	if cDl != nil {
+		dlDir = C.GoString(cDl)
+	}
 	C.jni_release_utf_chars(env, jDataDir, cData)
 	C.jni_release_utf_chars(env, jDlDir, cDl)
 
